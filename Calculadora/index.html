@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1e8d5">
+    <meta name="description" content="Uma calculadora direta: o PHP faz a conta e devolve o resultado em JSON.">
+    <title>Calculadora — Folha 01</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topline" aria-label="Identificação do projeto">
+        <a class="wordmark" href="/" aria-label="Cálculo, início">
+          <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>CÁLCULO<span class="wordmark-slash"> / </span>FOLHA 01</span>
+        </a>
+        <span class="topline-note">ARITMÉTICA DE PRECISÃO <span aria-hidden="true">·</span> PHP + JSON</span>
+      </header>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> UMA CONTA DE CADA VEZ</p>
+          <h1 id="page-title">A conta acontece <em>no servidor.</em></h1>
+          <p class="intro-copy">Informe os valores, escolha a operação e deixe o PHP fazer o cálculo. O resultado chega de volta em JSON, pronto para aparecer aqui.</p>
+
+          <div class="process-note" aria-label="Como funciona">
+            <div class="process-step"><span class="step-number">01</span><span>Você envia<br>os valores</span></div>
+            <span class="step-connector" aria-hidden="true"></span>
+            <div class="process-step"><span class="step-number">02</span><span>O PHP faz<br>a operação</span></div>
+            <span class="step-connector" aria-hidden="true"></span>
+            <div class="process-step"><span class="step-number">03</span><span>JSON traz<br>a resposta</span></div>
+          </div>
+          <p class="margin-caption"><span aria-hidden="true">↳</span> Sem cálculo no navegador.</p>
+        </div>
+
+        <section class="calculator-sheet" aria-label="Calculadora">
+          <div class="sheet-header">
+            <div>
+              <p class="sheet-kicker">REGISTRO DE CÁLCULO</p>
+              <h2>Nova operação</h2>
+            </div>
+            <span class="sheet-index" aria-label="Folha 1 de 1">Nº 001</span>
+          </div>
+
+          <form id="calculator-form">
+            <div class="field-group">
+              <label for="value-a"><span class="field-index">A</span> Primeiro valor</label>
+              <input id="value-a" name="left" type="number" step="any" inputmode="decimal" placeholder="Ex.: 24" required autocomplete="off">
+            </div>
+
+            <div class="operation-row">
+              <div class="field-group operation-field">
+                <label for="operation"><span class="field-index">∑</span> Operação</label>
+                <div class="select-wrap">
+                  <select id="operation" name="operation">
+                    <option value="add">Somar (+)</option>
+                    <option value="subtract">Subtrair (−)</option>
+                    <option value="multiply">Multiplicar (×)</option>
+                    <option value="divide">Dividir (÷)</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </div>
+              </div>
+              <span class="operation-mark" aria-hidden="true">→</span>
+            </div>
+
+            <div class="field-group">
+              <label for="value-b"><span class="field-index">B</span> Segundo valor</label>
+              <input id="value-b" name="right" type="number" step="any" inputmode="decimal" placeholder="Ex.: 6" required autocomplete="off">
+            </div>
+
+            <button class="calculate-button" id="calculate-button" type="submit">
+              <span>Calcular no PHP</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <section class="result-panel" aria-labelledby="result-heading" aria-live="polite" aria-atomic="true">
+            <div class="result-topline">
+              <h3 id="result-heading">RESULTADO</h3>
+              <span class="result-stamp"><span class="stamp-dot" aria-hidden="true"></span> RESPOSTA JSON</span>
+            </div>
+            <p class="result-value" id="result-value">—</p>
+            <p class="result-status" id="result-status">Aguardando os valores.</p>
+          </section>
+          <p class="sheet-footnote"><span aria-hidden="true">✳</span> Cálculo processado no backend · PHP</p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>FOLHA 01 <span aria-hidden="true">/</span> OPERAÇÕES BÁSICAS</span>
+        <span>FEITO PARA CALCULAR COM CLAREZA</span>
+      </footer>
+    </main>
+  </body>
+</html>
